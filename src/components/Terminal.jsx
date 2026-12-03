@@ -12,11 +12,10 @@ const TERM_LINES = [
 export default function Terminal() {
   const [ln,setLn] = useState(0);
   const [ch,setCh] = useState(0);
-  const [done,setDone] = useState(false);
-  
+  const done = ln>=TERM_LINES.length;
+
   useEffect(()=>{
     if(done)return;
-    if(ln>=TERM_LINES.length){setDone(true);return;}
     const l=TERM_LINES[ln];
     if(ch<l.t.length){const t=setTimeout(()=>setCh(c=>c+1),13);return()=>clearTimeout(t);}
     else{const t=setTimeout(()=>{setLn(v=>v+1);setCh(0);},32);return()=>clearTimeout(t);}
