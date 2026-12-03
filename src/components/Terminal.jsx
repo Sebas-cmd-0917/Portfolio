@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 
 const TERM_LINES = [
-  {t:"@Service",c:"var(--whiskylt)"},{t:"public class ReservaService {",c:"inherit"},{t:"",c:""},
-  {t:"  @Autowired",c:"var(--whiskylt)"},{t:"  private final ReservaPort port;",c:"var(--textMuted)"},{t:"",c:""},
+  {t:"@Service",c:"var(--t-key)"},{t:"public class ReservaService {",c:"inherit"},{t:"",c:""},
+  {t:"  @Autowired",c:"var(--t-key)"},{t:"  private final ReservaPort port;",c:"var(--t-mut)"},{t:"",c:""},
   {t:"  public ReservaDTO reservar(",c:"inherit"},{t:"      ReservaCommand cmd) {",c:"inherit"},
-  {t:"    validarDisponibilidad(cmd);",c:"var(--sage)"},{t:"    var res = mapper.toEntity(cmd);",c:"var(--textMuted)"},
-  {t:"    return port.save(res);",c:"var(--sage)"},{t:"  }",c:"inherit"},{t:"",c:""},
-  {t:"  // Hex Architecture ✓",c:"var(--textMuted)"},{t:"}",c:"inherit"},
+  {t:"    validarDisponibilidad(cmd);",c:"var(--t-ok)"},{t:"    var res = mapper.toEntity(cmd);",c:"var(--t-mut)"},
+  {t:"    return port.save(res);",c:"var(--t-ok)"},{t:"  }",c:"inherit"},{t:"",c:""},
+  {t:"  // Hex Architecture ✓",c:"var(--t-mut)"},{t:"}",c:"inherit"},
 ];
 
 export default function Terminal() {
@@ -28,7 +28,7 @@ export default function Terminal() {
         {TERM_LINES.map((l,i)=>(
           <div key={i} style={{display:"flex"}}>
             <span className="lnum">{i+1}</span>
-            <span style={{color:l.c==="inherit"?"var(--text)":l.c}}>
+            <span style={{color:l.c==="inherit"?"var(--t-fg)":l.c}}>
               {i<ln?l.t:i===ln?l.t.slice(0,ch):""}
               {i===ln&&!done&&<span className="tcur"/>}
             </span>

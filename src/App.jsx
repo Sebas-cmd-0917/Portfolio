@@ -9,7 +9,7 @@ import {
 import miFoto from "./assets/perfil.jpeg"; // Asegúrate de que tu foto esté en esta ruta
 import { translations } from "./data/translations";
 import Terminal from "./components/Terminal";
-import CoffeeCup from "./components/CoffeeCup";
+import CoffeeCupLazy from "./components/CoffeeCupLazy";
 import Header from "./components/Header";
 import CommandPalette from "./components/CommandPalette";
 import Projects from "./components/Projects";
@@ -19,7 +19,7 @@ import { NAV_IDS } from "./data/nav";
 import "./index.css";
 
 export default function App() {
-  const [theme,setTheme]   = useState("dark");
+  const [theme,setTheme]   = useState("light");
   const [lang,setLang]     = useState("es");
   const [cmdOpen,setCmdOpen] = useState(false);
   const [active,setActive] = useState("hero");
@@ -147,7 +147,7 @@ export default function App() {
                     </div>
 
                     {/* Right: animated coffee cup */}
-                    <CoffeeCup/>
+                    <CoffeeCupLazy/>
                   </div>
                 </div>
               </div>
