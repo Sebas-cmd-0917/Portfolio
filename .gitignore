@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Skills de Claude Code (locales)
+.claude/
+skills-lock.json
