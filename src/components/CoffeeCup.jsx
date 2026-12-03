@@ -15,23 +15,23 @@ export default function CoffeeCup() {
           <stop offset="100%" stopColor="var(--cup-inner)"/>
         </linearGradient>
         <linearGradient id="cupHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%"  stopColor="rgba(255,255,255,0.07)"/>
-          <stop offset="18%" stopColor="rgba(255,255,255,0.02)"/>
-          <stop offset="100%" stopColor="rgba(0,0,0,0.15)"/>
+          <stop offset="0%"  stopColor="rgba(255,255,255,0.28)"/>
+          <stop offset="22%" stopColor="rgba(255,255,255,0.06)"/>
+          <stop offset="100%" stopColor="rgba(59,38,22,0.22)"/>
         </linearGradient>
         <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%"  stopColor="var(--cup-rim)"/>
           <stop offset="100%" stopColor="var(--cup-body)"/>
         </linearGradient>
         <radialGradient id="coffeeGrad" cx="45%" cy="35%" r="60%">
-          <stop offset="0%"   stopColor="#7A3A10"/>
-          <stop offset="45%"  stopColor="#3D1A06"/>
-          <stop offset="100%" stopColor="#1A0904"/>
+          <stop offset="0%"   stopColor="#7F5539"/>
+          <stop offset="45%"  stopColor="var(--coffee-top)"/>
+          <stop offset="100%" stopColor="#2A190D"/>
         </radialGradient>
         <radialGradient id="cremaGrad" cx="50%" cy="50%" r="50%">
           <stop offset="60%" stopColor="transparent"/>
-          <stop offset="80%" stopColor="rgba(200,134,10,0.25)"/>
-          <stop offset="100%" stopColor="rgba(160,100,8,0.4)"/>
+          <stop offset="80%" stopColor="var(--coffee-foam)" stopOpacity="0.3"/>
+          <stop offset="100%" stopColor="var(--coffee-foam)" stopOpacity="0.55"/>
         </radialGradient>
         <linearGradient id="saucerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%"   stopColor="var(--cup-rim)"/>
@@ -42,7 +42,7 @@ export default function CoffeeCup() {
           <stop offset="100%" stopColor="transparent"/>
         </linearGradient>
         <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="160%">
-          <feDropShadow dx="0" dy="8" stdDeviation="12" floodColor="rgba(0,0,0,0.55)"/>
+          <feDropShadow dx="0" dy="8" stdDeviation="12" style={{floodColor:"var(--cup-shadow)"}}/>
         </filter>
         <filter id="steamBlur">
           <feGaussianBlur stdDeviation="2.2"/>
@@ -93,11 +93,11 @@ export default function CoffeeCup() {
         <ellipse cx="120" cy="166" rx="50" ry="19" fill="url(#coffeeGrad)"/>
 
         <g className="liquid-wave" clipPath="url(#coffeeClip)">
-          <ellipse cx="120" cy="166" rx="66" ry="24" fill="rgba(120,55,10,0.2)"/>
+          <ellipse cx="120" cy="166" rx="66" ry="24" fill="rgba(59,38,22,0.25)"/>
         </g>
 
         <ellipse cx="120" cy="166" rx="50" ry="19" fill="url(#cremaGrad)" className="crema-shine"/>
-        <ellipse cx="100" cy="160" rx="12" ry="4" fill="rgba(255,210,130,0.07)" transform="rotate(-15,100,160)" className="cup-glint"/>
+        <ellipse cx="100" cy="160" rx="12" ry="4" fill="rgba(255,240,215,0.18)" transform="rotate(-15,100,160)" className="cup-glint"/>
 
         <g clipPath="url(#coffeeClip)">
           <ellipse cx="120" cy="166" rx="36" ry="13" fill="none" stroke="var(--latte-stroke)" strokeWidth="1.2" className="latte-draw ld1"/>
