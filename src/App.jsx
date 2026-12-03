@@ -228,25 +228,27 @@ export default function App() {
                 <h2 className="sec-title">{t.expTitle}</h2>
                 <div className="sec-rule"/>
               </div>
-              <div style={{maxWidth:"700px"}}>
-                <div className="ecrd">
-                  <div style={{display:"flex",alignItems:"flex-start",gap:"14px"}}>
-                    <div style={{padding:"9px",borderRadius:"8px",background:"var(--amberfaint)",border:"1px solid var(--border)",flexShrink:0}}>
-                      <Briefcase size={18} color="var(--whisky)"/>
-                    </div>
-                    <div style={{flex:1}}>
-                      <div className="etit">{t.expJob}</div>
-                      <div className="einst">Colombia</div>
-                      <div className="eper" style={{marginBottom:"12px"}}><Calendar size={9} style={{display:"inline",marginRight:"4px",verticalAlign:"middle"}}/>{t.expPeriod}</div>
-                      <p style={{fontSize:"0.92rem",color:"var(--textBody)",lineHeight:1.75}}>{t.expDesc}</p>
-                      <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginTop:"14px"}}>
-                        {["Hardware","Software","Redes / Networking","Soporte técnico / IT Support","Windows","Linux"].map(s=>(
-                          <span key={s} className="badge bs">{s}</span>
-                        ))}
+              <div style={{maxWidth:"700px",display:"flex",flexDirection:"column",gap:"14px"}}>
+                {t.exp.map(e=>(
+                  <div key={e.job} className="ecrd">
+                    <div style={{display:"flex",alignItems:"flex-start",gap:"14px"}}>
+                      <div style={{padding:"9px",borderRadius:"8px",background:"var(--amberfaint)",border:"1px solid var(--border)",flexShrink:0}}>
+                        <Briefcase size={18} color="var(--whisky)"/>
+                      </div>
+                      <div style={{flex:1}}>
+                        <div className="etit">{e.job}</div>
+                        <div className="einst">{e.org}</div>
+                        <div className="eper" style={{marginBottom:"12px"}}><Calendar size={9} style={{display:"inline",marginRight:"4px",verticalAlign:"middle"}}/>{e.period}</div>
+                        <p style={{fontSize:"0.92rem",color:"var(--textBody)",lineHeight:1.75}}>{e.desc}</p>
+                        <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginTop:"14px"}}>
+                          {e.tags.map(s=>(
+                            <span key={s} className="badge bs">{s}</span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
           </section>
@@ -275,8 +277,10 @@ export default function App() {
                   {fil.map(p=>(
                     <div key={p.id} className="pcard">
                       <div className="ph">
-                        <a href={p.repo} target="_blank" rel="noreferrer" className="ptit">{p.title}</a>
-                        <div className="pmeta"><span className="pdot" style={{background:p.dot}}/>{p.date} · {p.ago}</div>
+                        {p.repo
+                          ?<a href={p.repo} target="_blank" rel="noreferrer" className="ptit">{p.title}</a>
+                          :<span className="ptit">{p.title}</span>}
+                        <div className="pmeta"><span className="pdot" style={{background:p.dot}}/>{p.date}</div>
                       </div>
                       <div className="pb">
                         <p style={{fontSize:"0.85rem",color:"var(--textMuted)",lineHeight:1.75,marginBottom:"12px"}}>{p.desc}</p>
@@ -292,7 +296,9 @@ export default function App() {
                         </ul>
                       </div>
                       <div className="pf">
-                        <a href={p.repo} target="_blank" rel="noreferrer" className="btn-g" style={{padding:"7px 13px",fontSize:"0.67rem"}}><Github size={13}/>{t.projRepo}</a>
+                        {p.repo
+                          ?<a href={p.repo} target="_blank" rel="noreferrer" className="btn-g" style={{padding:"7px 13px",fontSize:"0.67rem"}}><Github size={13}/>{t.projRepo}</a>
+                          :<span className="badge bs">{t.projPrivate}</span>}
                         {p.demo&&<a href={p.demo} target="_blank" rel="noreferrer" className="btn-p" style={{padding:"7px 13px",fontSize:"0.67rem"}}><ExternalLink size={13}/>{t.projDemo}</a>}
                       </div>
                     </div>
