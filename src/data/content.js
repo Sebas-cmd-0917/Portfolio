@@ -175,16 +175,17 @@ export const PROJECTS = [
     links: code(gh("MarcelaSerrano98/red-social-python-scrum")) },
 ];
 
-// Nombre, emisor, fecha y horas tomados de cada certificado. `href` solo si el emisor ofrece verificación pública.
+// Nombre, emisor, fecha y horas tomados de cada certificado. `img` está en public/certificados (`ratio` = ancho/alto).
+// `href` solo si el emisor ofrece verificación pública. No subas certificados con el número de cédula visible.
 export const COURSES = [
-  { name: "Node.js: De cero a experto", by: "DevTalles", date: "2026-11" },
-  { name: "n8n + MCP: Automatización y agentes de IA inteligentes", by: "Udemy, DevTalles", date: "2026-02", hours: 17, href: "https://ude.my/UC-a70bb1c2-e24a-4b90-a3e5-413d42f7c505" },
-  { name: "Club Java Master: Novato a Experto", by: "Udemy", date: "2026-02", hours: 110, href: "https://ude.my/UC-248b911c-d923-4d28-8be2-e9e4d06011b3" },
-  { name: "JavaScript Moderno: Guía para dominar el lenguaje", by: "Udemy, DevTalles", date: "2026-02", hours: 20.5, href: "https://ude.my/UC-ab9645a6-84b2-410b-8052-06440c13e45f" },
-  { name: "Introducción a las Bases de Datos Relacionales (MySQL)", by: "TodoCode", date: "2025-09" },
-  { name: "HTML desde Cero", by: "midudev", date: "2025-07", href: "https://certificados.midudev.com/97f04f59-ec1d-487b-9019-ae3f6826559b.pdf" },
-  { name: "Python desde Cero", by: "midudev", date: "2025-06", href: "https://certificados.midudev.com/31447e9a-8b34-4ddb-83a1-343c3fa81f4e.pdf" },
-  { name: "Diseño Web con HTML5 + CSS", by: null, date: "2025-05" },
+  { img: "nodejs", ratio: 1.414, name: "Node.js: De cero a experto", by: "DevTalles", date: "2026-11" },
+  { img: "n8n-mcp", ratio: 1.345, name: "n8n + MCP: Automatización y agentes de IA inteligentes", by: "Udemy, DevTalles", date: "2026-02", hours: 17, href: "https://ude.my/UC-a70bb1c2-e24a-4b90-a3e5-413d42f7c505" },
+  { img: "java", ratio: 1.345, name: "Club Java Master: Novato a Experto", by: "Udemy", date: "2026-02", hours: 110, href: "https://ude.my/UC-248b911c-d923-4d28-8be2-e9e4d06011b3" },
+  { img: "javascript", ratio: 1.345, name: "JavaScript Moderno: Guía para dominar el lenguaje", by: "Udemy, DevTalles", date: "2026-02", hours: 20.5, href: "https://ude.my/UC-ab9645a6-84b2-410b-8052-06440c13e45f" },
+  { img: "mysql", ratio: 1.293, name: "Introducción a las Bases de Datos Relacionales (MySQL)", by: "TodoCode", date: "2025-09" },
+  { img: "html", ratio: 1.414, name: "HTML desde Cero", by: "midudev", date: "2025-07", href: "https://certificados.midudev.com/97f04f59-ec1d-487b-9019-ae3f6826559b.pdf" },
+  { img: "python", ratio: 1.414, name: "Python desde Cero", by: "midudev", date: "2025-06", href: "https://certificados.midudev.com/31447e9a-8b34-4ddb-83a1-343c3fa81f4e.pdf" },
+  { img: "html-css", ratio: 1.286, name: "Diseño Web con HTML5 + CSS", by: "Fundación Telefónica Movistar", date: "2025-05", hours: 30 },
 ];
 
 export const EDUCATION = [
@@ -214,7 +215,7 @@ export const UI = {
     stack: "Con qué trabajo",
     proyectos: "Proyectos", part: "Mi parte", ongoing: "En desarrollo", private: "El código es privado.", rest: "Más proyectos",
     all: "Todos", filter: "Filtrar por tipo de trabajo", count: (n) => `${n} ${n === 1 ? "proyecto" : "proyectos"}`,
-    formacion: "Formación", cursos: "Cursos terminados", estudios: "Estudios", hours: "horas", verify: "Ver certificado", idiomas: "Español nativo e inglés A2.",
+    formacion: "Formación", cursos: "Cursos terminados", estudios: "Estudios", hours: "horas", verify: "Ver certificado", certOf: "Certificado del curso", issuer: "Verificar con el emisor", idiomas: "Español nativo e inglés A2.",
     contacto: "¿Tienes algo por conectar?", contactoText: "Escríbeme sobre una vacante, un proyecto o un flujo que quieras automatizar.",
     copy: "Copiar correo", copied: "Correo copiado", foot: "Hecho con React, Three.js y mucho café.",
     cmdPh: "Buscar sección, proyecto o acción", cmdNone: "Nada coincide. Prueba con otra palabra.", cmdSec: "Secciones", cmdAct: "Acciones", close: "Cerrar",
@@ -232,7 +233,7 @@ export const UI = {
     stack: "What I work with",
     proyectos: "Projects", part: "My part", ongoing: "In development", private: "The code is private.", rest: "More projects",
     all: "All", filter: "Filter by type of work", count: (n) => `${n} ${n === 1 ? "project" : "projects"}`,
-    formacion: "Education", cursos: "Completed courses", estudios: "Studies", hours: "hours", verify: "View certificate", idiomas: "Native Spanish and A2 English.",
+    formacion: "Education", cursos: "Completed courses", estudios: "Studies", hours: "hours", verify: "View certificate", certOf: "Certificate for", issuer: "Verify with the issuer", idiomas: "Native Spanish and A2 English.",
     contacto: "Got something to connect?", contactoText: "Write to me about a job, a project or a workflow you want to automate.",
     copy: "Copy email", copied: "Email copied", foot: "Built with React, Three.js and plenty of coffee.",
     cmdPh: "Search a section, project or action", cmdNone: "Nothing matches. Try another word.", cmdSec: "Sections", cmdAct: "Actions", close: "Close",

@@ -4,10 +4,11 @@ import { Moon, Search, Sun } from "lucide-react";
 import photo from "./assets/perfil.jpeg";
 import Board from "./components/Board";
 import Cables from "./components/Cables";
+import Certificates from "./components/Certificates";
 import CommandPalette from "./components/CommandPalette";
 import Projects from "./components/Projects";
-import { CABLES, COURSES, EDUCATION, LINKS, SKILLS, SKILL_EN, STATIONS, UI } from "./data/content";
-import { elapsed, fromIso, period } from "./lib/dates";
+import { CABLES, EDUCATION, LINKS, SKILLS, SKILL_EN, STATIONS, UI } from "./data/content";
+import { elapsed, period } from "./lib/dates";
 import "./index.css";
 
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* almacenamiento bloqueado: se usa solo en esta visita */ } };
@@ -113,27 +114,13 @@ export default function App() {
 
         <section id="formacion" className="wrap section">
           <h2>{ui.formacion}</h2>
-          <div className="study">
-            <div>
-              <h3>{ui.cursos}</h3>
-              <ul className="courses">
-                {COURSES.map((c) => (
-                  <li key={c.name}>
-                    <span className="course" lang="es">{c.name}</span>
-                    <span className="soft">{[c.by, fromIso(c.date, lang), c.hours && `${c.hours.toLocaleString(lang)} ${ui.hours}`].filter(Boolean).join(", ")}</span>
-                    {c.href && <a href={c.href} target="_blank" rel="noreferrer">{ui.verify}<span className="sr">: {c.name}</span></a>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3>{ui.estudios}</h3>
-              <ul className="courses">
-                {EDUCATION.map((e) => <li key={e.name.es}><span className="course">{e.name[lang]}</span><span className="soft">{e.by}, {e.when[lang]}</span></li>)}
-              </ul>
-              <p className="langs">{ui.idiomas}</p>
-            </div>
-          </div>
+          <h3 className="certs-title">{ui.cursos}</h3>
+          <Certificates lang={lang} ui={ui} />
+          <h3 className="rest-title">{ui.estudios}</h3>
+          <ul className="courses">
+            {EDUCATION.map((e) => <li key={e.name.es}><span className="course">{e.name[lang]}</span><span className="soft">{e.by}, {e.when[lang]}</span></li>)}
+          </ul>
+          <p className="langs">{ui.idiomas}</p>
         </section>
 
         <section id="contacto" className="contact">

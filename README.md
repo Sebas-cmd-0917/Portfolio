@@ -14,7 +14,9 @@ npm run build    # genera dist/
 - `src/data/content.js`: todo el contenido (trayectoria, proyectos, cursos, enlaces) en español e inglés.
 - `src/index.css`: colores y estilos. Las variables de color están al inicio, para tema claro y oscuro.
 - `src/lib/boardLayout.js`: posición de las estaciones del circuito 3D en escritorio y móvil.
-- `src/components/BoardScene.jsx`: modelos y animación del circuito (React Three Fiber).
+- `src/components/BoardScene.jsx`: luces, cables y animación del circuito (React Three Fiber).
+- `src/components/StationModels.jsx`: las cinco figuras 3D.
+- `public/certificados/`: imagen grande y miniatura de cada certificado. Tapa la cédula antes de agregar uno.
 
 Los tiempos ("2 meses") se calculan solos desde la fecha de inicio de cada estación.
 
