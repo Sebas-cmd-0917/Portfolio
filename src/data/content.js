@@ -30,7 +30,7 @@ export const STATIONS = [
     stack: ["Windows", "Linux", "Redes"],
   },
   {
-    id: "campus", cables: ["back", "front"], from: [2025, null],
+    id: "campus", cables: ["back", "front"], from: [2025, 4], to: [2026, 9],
     short: { es: "Campuslands", en: "Campuslands" },
     role: { es: "Desarrollador en formación", en: "Developer in training" },
     org: { es: "Campuslands, Floridablanca", en: "Campuslands, Floridablanca" },
@@ -190,7 +190,7 @@ export const COURSES = [
 
 export const EDUCATION = [
   { name: { es: "Tecnología en Desarrollo de Sistemas Informáticos", en: "Technology degree in Computer Systems Development" }, by: "Unidades Tecnológicas de Santander", when: { es: "2023, en curso", en: "2023, in progress" } },
-  { name: { es: "Técnico laboral en Desarrollo de Software", en: "Vocational certificate in Software Development" }, by: "Campuslands, Floridablanca", when: { es: "2025, en curso", en: "2025, in progress" } },
+  { name: { es: "Técnico laboral en Desarrollo de Software", en: "Vocational certificate in Software Development" }, by: "Campuslands, Floridablanca", when: { es: "abr 2025 a sept 2026", en: "Apr 2025 to Sep 2026" } },
   { name: { es: "Bachiller", en: "High school diploma" }, by: "Instituto Educativo las Américas", when: { es: "2020", en: "2020" } },
 ];
 
