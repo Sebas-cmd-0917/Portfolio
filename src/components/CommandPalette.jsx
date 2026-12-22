@@ -1,102 +1,54 @@
-import { useState, useEffect, useMemo, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, CornerDownLeft, Hash, FolderGit2, Sun, Languages, Copy, ExternalLink } from "lucide-react";
-import { NAV_IDS } from "../data/nav";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FEATURED, PROJECTS } from "../data/content";
 
-export default function CommandPalette(props) {
-  const { open } = props;
-  return (
-    <AnimatePresence>
-      {open && <Palette key="palette" {...props} />}
-    </AnimatePresence>
-  );
-}
+const norm = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-function Palette({ onClose, t, go, projects, toggleTheme, toggleLang, copy }) {
+export default function CommandPalette({ open, onClose, lang, ui, actions, goTo, showProject }) {
+  const ref = useRef(null);
+  const list = useRef(null);
   const [q, setQ] = useState("");
-  const [idx, setIdx] = useState(0);
-  const inputRef = useRef(null);
-  const listRef = useRef(null);
-
-  const items = useMemo(() => {
-    const sections = NAV_IDS.map((id, i) => ({ key: "s-" + id, group: t.cmdSections, label: t.nav[i], icon: Hash, run: () => go(id) }));
-    const projs = projects.map(p => ({
-      key: "p-" + p.id, group: t.cmdProjects, label: p.title, hint: p.date, icon: p.repo ? ExternalLink : FolderGit2,
-      run: () => (p.repo ? window.open(p.repo, "_blank", "noopener") : go("projects")),
-    }));
-    const actions = [
-      { key: "a-theme", group: t.cmdActions, label: t.cmdTheme, icon: Sun, run: toggleTheme },
-      { key: "a-lang", group: t.cmdActions, label: t.cmdLang, icon: Languages, run: toggleLang },
-      { key: "a-copy", group: t.cmdActions, label: t.copyEmail, icon: Copy, run: copy },
-    ];
-    return [...sections, ...projs, ...actions];
-  }, [t, go, projects, toggleTheme, toggleLang, copy]);
-
-  const filtered = useMemo(() => {
-    const lo = q.trim().toLowerCase();
-    return lo ? items.filter(i => i.label.toLowerCase().includes(lo)) : items;
-  }, [items, q]);
-
-  useEffect(() => { inputRef.current?.focus(); }, []);
+  const [i, setI] = useState(0);
 
   useEffect(() => {
-    listRef.current?.querySelector(`[data-i="${idx}"]`)?.scrollIntoView({ block: "nearest" });
-  }, [idx]);
+    const d = ref.current;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
 
-  const exec = item => { if (!item) return; onClose(); setTimeout(item.run, 60); };
+  const items = useMemo(() => [
+    ...Object.entries(ui.nav).map(([id, label]) => ({ group: ui.cmdSec, label, run: () => goTo(id) })),
+    ...[...FEATURED, ...PROJECTS].map((p) => ({ group: ui.proyectos, label: p.title[lang], also: p.stack.join(" "), run: () => showProject(p.id) })),
+    ...actions.map((a) => ({ group: ui.cmdAct, ...a })),
+  ], [ui, lang, actions, goTo, showProject]);
+  const found = items.filter((x) => norm(`${x.label} ${x.also ?? ""}`).includes(norm(q.trim())));
 
-  const onKey = e => {
-    if (e.key === "Escape") { e.preventDefault(); onClose(); }
-    else if (e.key === "ArrowDown") { e.preventDefault(); setIdx(i => Math.min(i + 1, filtered.length - 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setIdx(i => Math.max(i - 1, 0)); }
-    else if (e.key === "Enter") { e.preventDefault(); exec(filtered[idx]); }
-    else if (e.key === "Tab") { e.preventDefault(); inputRef.current?.focus(); } // foco atrapado en el input
+  useEffect(() => { list.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" }); }, [i]);
+
+  const exec = (x) => { if (x) { onClose(); requestAnimationFrame(x.run); } };
+  const onKey = (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (found.length) setI((n) => (n + (e.key === "ArrowDown" ? 1 : -1) + found.length) % found.length);
+    } else if (e.key === "Enter") { e.preventDefault(); exec(found[i]); }
   };
 
-  let lastGroup = null;
   return (
-    <>
-        <motion.div className="cmdk-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} onMouseDown={onClose}>
-          <motion.div
-            className="cmdk" role="dialog" aria-modal="true" aria-label={t.cmdPlaceholder}
-            initial={{ opacity: 0, y: -12, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 520, damping: 38 }}
-            onMouseDown={e => e.stopPropagation()} onKeyDown={onKey}
-          >
-            <div className="cmdk-input-row">
-              <Search size={15} />
-              <input
-                ref={inputRef} className="cmdk-input" placeholder={t.cmdPlaceholder} value={q} onChange={e => { setQ(e.target.value); setIdx(0); }}
-                role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-activedescendant={filtered[idx] ? "cmdk-" + filtered[idx].key : undefined}
-              />
-              <span className="kbd">esc</span>
-            </div>
-            <div className="cmdk-list" id="cmdk-list" role="listbox" ref={listRef}>
-              {filtered.length === 0 && <div className="cmdk-empty">{t.cmdEmpty}</div>}
-              {filtered.map((it, i) => {
-                const head = it.group !== lastGroup ? <div className="cmdk-group" key={"g" + it.group}>{it.group}</div> : null;
-                lastGroup = it.group;
-                const Icon = it.icon;
-                return (
-                  <div key={it.key}>
-                    {head}
-                    <div id={"cmdk-" + it.key} data-i={i} role="option" aria-selected={i === idx}
-                      className={`cmdk-item${i === idx ? " sel" : ""}`} onMouseMove={() => setIdx(i)} onClick={() => exec(it)}>
-                      <Icon size={14} /><span className="cmdk-label">{it.label}</span>
-                      {it.hint && <span className="cmdk-hint">{it.hint}</span>}
-                      {i === idx && <CornerDownLeft size={12} className="cmdk-enter" />}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="cmdk-foot">
-              <span><span className="kbd">↑</span><span className="kbd">↓</span> {t.cmdNav}</span>
-              <span><span className="kbd">↵</span> {t.cmdSelect}</span>
-              <span><span className="kbd">esc</span> {t.cmdClose}</span>
-            </div>
-          </motion.div>
-        </motion.div>
-    </>
+    <dialog ref={ref} className="cmd" aria-label={ui.search} onClose={() => { setQ(""); setI(0); onClose(); }} onClick={(e) => { if (e.target === ref.current) onClose(); }}>
+      <div className="cmd-in">
+        <div className="cmd-top">
+          <input autoFocus value={q} placeholder={ui.cmdPh} aria-label={ui.cmdPh} role="combobox" aria-expanded="true" aria-controls="cmd-list"
+            aria-activedescendant={found[i] ? `cmd-${i}` : undefined} onChange={(e) => { setQ(e.target.value); setI(0); }} onKeyDown={onKey} />
+          <button type="button" onClick={onClose}>{ui.close}</button>
+        </div>
+        <ul id="cmd-list" role="listbox" aria-label={ui.search} ref={list}>
+          {found.map((x, n) => (
+            <li key={x.group + x.label} id={`cmd-${n}`} role="option" aria-selected={n === i} onPointerMove={() => setI(n)} onClick={() => exec(x)}>
+              <span>{x.label}</span><span className="soft">{x.group}</span>
+            </li>
+          ))}
+        </ul>
+        {!found.length && <p className="cmd-none">{ui.cmdNone}</p>}
+      </div>
+    </dialog>
   );
 }

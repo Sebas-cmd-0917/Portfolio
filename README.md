@@ -1,16 +1,21 @@
-# React + Vite
+# Portafolio de Joan Sebastián Jaimes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio en React y Vite: https://sebas-cmd-0917.github.io/Portfolio/
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # desarrollo
+npm run lint
+npm run build    # genera dist/
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Dónde editar
 
-## React Compiler
+- `src/data/content.js`: todo el contenido (trayectoria, proyectos, cursos, enlaces) en español e inglés.
+- `src/index.css`: colores y estilos. Las variables de color están al inicio, para tema claro y oscuro.
+- `src/lib/boardLayout.js`: posición de las estaciones del circuito 3D en escritorio y móvil.
+- `src/components/BoardScene.jsx`: modelos y animación del circuito (React Three Fiber).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Los tiempos ("2 meses") se calculan solos desde la fecha de inicio de cada estación.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Cada push a `main` publica el sitio en GitHub Pages.
