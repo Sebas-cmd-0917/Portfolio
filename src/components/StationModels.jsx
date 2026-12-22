@@ -249,7 +249,80 @@ function Dashboard({ c, live }) {
   );
 }
 
-const MODELS = { soporte: Tower, campus: Study, fullservice: Agent, essa: Pylon, panel: Dashboard };
+/* Ilustraciones de los proyectos destacados. Se renderizan a imagen con arte.html. */
+function Contract({ c }) {
+  return (
+    <group rotation-y={FACING}>
+      <group position={[-0.25, 0.2, 0]} rotation-x={-0.2}>
+        <Box s={[1.5, 2, 0.1]} p={[0, 1, 0]} c={c.back} r={0.05} />
+        <Box s={[1.3, 1.72, 0.03]} p={[0, 0.95, 0.065]} c={c.page} r={0.01} rough={0.85} />
+        <Box s={[0.6, 0.17, 0.1]} p={[0, 1.93, 0.07]} c={c.ink} metal={0.5} />
+        <Box s={[0.7, 0.085, 0.015]} p={[-0.18, 1.62, 0.085]} c={SCREEN} r={0.006} />
+        {["base", "base", "base", "auto"].map((k, i) => (
+          <group key={i} position={[0, 1.36 - i * 0.22, 0.085]}>
+            <Box s={[0.13, 0.13, 0.03]} p={[-0.47, 0, 0]} c={c[k]} r={0.03} />
+            <Box s={[[0.72, 0.56, 0.66, 0.42][i], 0.05, 0.012]} p={[-0.32 + [0.72, 0.56, 0.66, 0.42][i] / 2, 0, 0]} c={c.shade} r={0.005} />
+          </group>
+        ))}
+        <Box s={[0.46, 0.022, 0.012]} p={[-0.28, 0.32, 0.085]} c={SCREEN} r={0.004} />
+        <Cyl r={0.19} h={0.05} p={[0.36, 0.38, 0.1]} rot={[Math.PI / 2, 0, 0]} c={c.auto} seg={14} />
+        <Cyl r={0.12} h={0.03} p={[0.36, 0.38, 0.135]} rot={[Math.PI / 2, 0, 0]} c={c.front} />
+      </group>
+      <group position={[0.98, 0.2, 0.42]} rotation-y={-0.3}>
+        <Box s={[0.78, 0.72, 0.16]} p={[0, 0.38, 0]} c={c.top} r={0.05} />
+        <Box s={[0.78, 0.18, 0.17]} p={[0, 0.67, 0]} c={c.front} r={0.05} />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Box key={i} s={[0.12, 0.11, 0.03]} p={[-0.255 + (i % 4) * 0.17, 0.42 - Math.floor(i / 4) * 0.18, 0.085]} c={c[["base", "base", "shade", "back", "base", "auto", "shade", "shade"][i]]} r={0.02} />)}
+      </group>
+      {[0, 1, 2, 3, 4].map((i) => <Cyl key={i} r={0.2} h={0.07} p={[-1.08 + (i % 2) * 0.02, 0.24 + i * 0.075, 0.66]} c={c.auto} rough={0.3} metal={0.3} />)}
+      {[0, 1].map((i) => <Cyl key={i} r={0.2} h={0.07} p={[-0.62, 0.24 + i * 0.075, 0.86]} c={c.auto} rough={0.3} metal={0.3} />)}
+    </group>
+  );
+}
+const Shelf = ({ y }) => <Box s={[1.04, 0.035, 0.66]} p={[0, y, 0.02]} c="#a9c6f2" r={0.01} />;
+function Fridge({ c }) {
+  return (
+    <group rotation-y={FACING}>
+      <group position={[-0.2, 0.2, -0.2]}>
+        <Box s={[1.24, 2.15, 0.08]} p={[0, 1.08, -0.36]} c={c.top} />
+        {[-0.58, 0.58].map((x) => <Box key={x} s={[0.09, 2.15, 0.8]} p={[x, 1.08, 0]} c={c.top} />)}
+        {[0.05, 2.12].map((y) => <Box key={y} s={[1.24, 0.09, 0.8]} p={[0, y, 0]} c={c.top} />)}
+        <Box s={[1.06, 1.98, 0.02]} p={[0, 1.08, -0.31]} c="#cfe0fb" r={0.005} glow={0.12} />
+        <Shelf y={0.72} /><Shelf y={1.36} />
+        <group position={[0.59, 1.08, 0.4]} rotation-y={0.5}>
+          <Box s={[0.1, 2.15, 1.12]} p={[0, 0, 0.56]} c={c.top} />
+          <Box s={[0.05, 0.5, 0.06]} p={[0.08, 0.1, 1]} c={c.ink} metal={0.5} />
+          {[-0.55, 0.15].map((y) => <Box key={y} s={[0.16, 0.14, 0.86]} p={[-0.1, y, 0.56]} c={c.back} />)}
+          <Cyl r={0.08} h={0.42} p={[-0.11, -0.26, 0.36]} c={c.front} /><Cyl r={0.08} h={0.34} p={[-0.11, -0.3, 0.62]} c={c.auto} />
+          <Cyl r={0.075} h={0.36} p={[-0.11, 0.4, 0.5]} c={c.base} />
+        </group>
+        {[[-0.34, 0.1], [-0.08, 0.16], [-0.2, -0.12]].map(([x, z], i) => <group key={i} position={[x, 0.88, z]}><Ball r={0.14} c={c.front} rough={0.25} /><Cyl r={0.02} h={0.07} p={[0, 0.15, 0]} c={c.base} /></group>)}
+        {[0.2, 0.34].map((x) => <group key={x} position={[x, 0.82, 0.05]} rotation={[1.45, 0, 0]}><Cyl r={0.02} r2={0.085} h={0.5} c="#ff9640" /><Cyl r={0.05} r2={0.02} h={0.16} p={[0, 0.31, 0]} c={c.base} /></group>)}
+        <Box s={[0.24, 0.4, 0.24]} p={[-0.32, 1.59, 0]} c={c.top} r={0.03} /><Box s={[0.245, 0.14, 0.245]} p={[-0.32, 1.56, 0]} c={c.auto} r={0.02} />
+        <group position={[0.18, 1.45, 0.02]}>
+          <Cyl r={0.07} r2={0.09} h={0.18} p={[0, 0, 0]} c="#9be08a" />
+          {[[0, 0.2, 0], [0.13, 0.13, 0.04], [-0.13, 0.13, 0.04], [0, 0.13, 0.14], [0.03, 0.14, -0.12]].map((p, i) => <Ball key={i} r={0.125} p={p} c={c.base} rough={0.8} />)}
+        </group>
+        <Box s={[0.94, 0.4, 0.58]} p={[0, 0.32, 0.02]} c="#a9c6f2" r={0.04} />
+        <Box s={[0.3, 0.05, 0.04]} p={[0, 0.42, 0.33]} c={c.back} r={0.02} />
+      </group>
+      <group position={[-1.02, 0.24, 0.6]} rotation={[-0.32, 0.3, 0]}>
+        <Box s={[0.6, 1.08, 0.07]} p={[0, 0.54, 0]} c={c.ink} r={0.034} />
+        <Box s={[0.52, 0.96, 0.02]} p={[0, 0.54, 0.035]} c={SCREEN} r={0.008} />
+        {[[-0.06, 0.86, 0.34, "top"], [0.05, 0.68, 0.36, "base"], [-0.08, 0.48, 0.3, "top"], [0.06, 0.28, 0.34, "base"]].map(([x, y, w, k]) => <Box key={y} s={[w, 0.13, 0.025]} p={[x, y, 0.055]} c={c[k]} r={0.012} />)}
+      </group>
+    </group>
+  );
+}
+function PanelArt({ c, live }) {
+  return (
+    <>
+      <Dashboard c={c} live={live} />
+      {[[-1.02, 1.1], [1.1, -1.02]].map(([x, z]) => <group key={x} position={[x, 0.09, z]} scale={0.54}><Agent c={c} live={live} /></group>)}
+    </>
+  );
+}
+
+const MODELS = { soporte: Tower, campus: Study, fullservice: Agent, essa: Pylon, panel: Dashboard, "arte-panel": PanelArt, "arte-sicti": Contract, "arte-meal": Fridge };
 export default function StationModel({ id, c, live }) {
   const M = MODELS[id];
   return <M c={c} live={live} />;

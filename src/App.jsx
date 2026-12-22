@@ -76,7 +76,7 @@ export default function App() {
           </div>
         </section>
 
-        <div className="wrap"><Board lang={lang} ui={ui} /></div>
+        <Board lang={lang} ui={ui} />
 
         <section id="trayectoria" className="wrap section">
           <div className="who">

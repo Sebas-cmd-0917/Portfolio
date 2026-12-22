@@ -15,7 +15,9 @@ npm run build    # genera dist/
 - `src/index.css`: colores y estilos. Las variables de color están al inicio, para tema claro y oscuro.
 - `src/lib/boardLayout.js`: posición de las estaciones del circuito 3D en escritorio y móvil.
 - `src/components/BoardScene.jsx`: luces, cables y animación del circuito (React Three Fiber).
-- `src/components/StationModels.jsx`: las cinco figuras 3D.
+- `src/components/StationModels.jsx`: las figuras 3D.
+- `src/lib/boardColors.js`: colores de la placa, iguales en los dos temas.
+- `arte.html`: genera las ilustraciones de `public/arte`. Solo funciona con `npm run dev`.
 - `public/certificados/`: imagen grande y miniatura de cada certificado. Tapa la cédula antes de agregar uno.
 
 Los tiempos ("2 meses") se calculan solos desde la fecha de inicio de cada estación.

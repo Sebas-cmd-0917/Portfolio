@@ -24,17 +24,16 @@ export default function Projects({ lang, ui, cable, setCable }) {
 
       {featured.map((p) => (
         <article key={p.id} className="feature" id={p.id}>
-          <div className="strands" aria-hidden="true">{p.cables.map((k) => <i key={k} style={{ background: `var(--${k})` }} />)}</div>
-          <div>
+          <div className="feature-art"><img src={`${import.meta.env.BASE_URL}arte/${p.id}.webp`} alt="" width="1200" height="1000" loading="lazy" /></div>
+          <div className="feature-text">
+            <Cables of={p.cables} lang={lang} />
             <h3>{p.title[lang]}</h3>
             <p className="soft">{p.ongoing ? ui.ongoing : fromIso(p.date, lang)}</p>
             <p className="feature-desc">{p.desc[lang]}</p>
-            <Links p={p} lang={lang} ui={ui} />
-          </div>
-          <div>
             <h4>{ui.part}</h4>
             <ul className="plain">{p.part[lang].map((x) => <li key={x}>{x}</li>)}</ul>
             <p className="stack">{p.stack.join(", ")}</p>
+            <Links p={p} lang={lang} ui={ui} />
           </div>
         </article>
       ))}
