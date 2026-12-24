@@ -18,6 +18,7 @@ npm run build    # genera dist/
 - `src/components/StationModels.jsx`: las figuras 3D.
 - `src/lib/boardColors.js`: colores de la placa, iguales en los dos temas.
 - `arte.html`: genera las ilustraciones de `public/arte`. Solo funciona con `npm run dev`.
+- `public/pantallas/`: pantallazos de los proyectos (imagen y `-mini` de 560 × 350). Usa solo datos de ejemplo.
 - `public/certificados/`: imagen grande y miniatura de cada certificado. Tapa la cédula antes de agregar uno.
 
 Los tiempos ("2 meses") se calculan solos desde la fecha de inicio de cada estación.

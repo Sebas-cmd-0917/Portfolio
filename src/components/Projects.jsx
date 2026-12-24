@@ -1,6 +1,7 @@
 import { CABLES, FEATURED, PROJECTS } from "../data/content";
 import { fromIso } from "../lib/dates";
 import Cables from "./Cables";
+import Shots from "./Shots";
 
 const Links = ({ p, lang, ui }) => p.links
   ? <p className="links">{p.links.map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label[lang]}<span className="sr"> ({p.title[lang]})</span></a>)}</p>
@@ -33,6 +34,7 @@ export default function Projects({ lang, ui, cable, setCable }) {
             <h4>{ui.part}</h4>
             <ul className="plain">{p.part[lang].map((x) => <li key={x}>{x}</li>)}</ul>
             <p className="stack">{p.stack.join(", ")}</p>
+            {p.shots && <Shots p={p} lang={lang} ui={ui} />}
             <Links p={p} lang={lang} ui={ui} />
           </div>
         </article>
@@ -44,16 +46,15 @@ export default function Projects({ lang, ui, cable, setCable }) {
           {rest.map((p) => (
             <li key={p.id} id={p.id}>
               <div className="strands" aria-hidden="true">{p.cables.map((k) => <i key={k} style={{ background: `var(--${k})` }} />)}</div>
-              <div>
+              <div className="rest-text">
                 <h4>{p.title[lang]}</h4>
                 <p className="soft">{fromIso(p.date, lang)}</p>
-              </div>
-              <div>
                 <p>{p.desc[lang]}</p>
                 <p className="stack">{p.stack.join(", ")}</p>
                 <div className="sr">{<Cables of={p.cables} lang={lang} />}</div>
+                <Links p={p} lang={lang} ui={ui} />
               </div>
-              <Links p={p} lang={lang} ui={ui} />
+              {p.shots && <Shots p={p} lang={lang} ui={ui} />}
             </li>
           ))}
         </ul>
