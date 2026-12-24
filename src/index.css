@@ -120,7 +120,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .shots li button img { display: block; width: 100%; height: auto; }
 .shots > p { margin-top: 0.5rem; font-size: 0.975rem; }
 .feature .shots { margin-block: 1.25rem; }
-.rest .shots li:only-child { max-width: 24rem; }
+.shots li:only-child { max-width: 24rem; }
+.feature .shots li:only-child { max-width: 16rem; }
 
 .certs-title { margin-block: 2.5rem 1.25rem; }
 .certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.25rem; }

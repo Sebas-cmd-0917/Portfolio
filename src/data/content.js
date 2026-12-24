@@ -115,6 +115,8 @@ export const FEATURED = [
       en: ["n8n connection and sync of workflows and executions", "Error inbox with alerts that reopen if the failure returns", "Users, companies, roles and sign-up with approval", "Unit and integration tests, and OpenAPI docs"],
     },
     stack: ["Node.js", "Express 5", "MySQL 8", "Vue 3", "Pinia", "Tailwind", "Vitest"],
+    sample: true,
+    shots: [{ img: "panel-1", w: 1600, h: 1000, alt: { es: "Tablero principal", en: "Main dashboard" } }],
   },
   {
     id: "sicti", cables: ["back", "front"], date: "2026-11", ongoing: true,
@@ -128,6 +130,8 @@ export const FEATURED = [
       en: ["Project setup, GitFlow and pull request review", "Contract summary and history", "Frontend session and role-based access", "API structure with Hexagonal Architecture and CQRS"],
     },
     stack: ["React 19", "TypeScript", "Vite", "Vitest", ".NET 10", "C#"],
+    sample: true,
+    shots: [{ img: "sicti-1", w: 1600, h: 1000, alt: { es: "Resumen de un contrato", en: "Contract summary" } }],
   },
   {
     id: "meal", cables: ["back", "front"], date: "2026-11", ongoing: true,
